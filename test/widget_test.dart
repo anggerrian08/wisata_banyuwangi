@@ -1,30 +1,71 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:katalog_wisata_banyuwangi/data/repositories/fake_destination_repository.dart';
+import 'package:katalog_wisata_banyuwangi/main.dart';
+import 'package:katalog_wisata_banyuwangi/views/widgets/destination_card.dart';
+import 'package:katalog_wisata_banyuwangi/views/widgets/state_views.dart';
 
-import 'package:wisata_banyuwangi/main.dart';
+import 'helpers/sample_data.dart';
 
+/// Widget test (Peran 3 - View).
+/// Test alur lengkap ada di test/widgets/home_flow_test.dart;
+/// file ini berisi smoke test aplikasi dan test widget yang berdiri sendiri.
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('aplikasi menampilkan judul dan data dari repository', (tester) async {
+    final repo = FakeDestinationRepository(
+      initialData: [sampleDestination(name: 'Kawah Ijen')],
+    );
+    await tester.pumpWidget(KatalogWisataApp(repository: repo));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Katalog Wisata Banyuwangi'), findsOneWidget);
+    expect(find.text('Kawah Ijen'), findsOneWidget);
+    expect(find.byKey(const Key('addButton')), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('DestinationCard menampilkan nama, kategori, lokasi, harga',
+      (tester) async {
+    var tapped = false;
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: DestinationCard(
+          destination: sampleDestination(
+            name: 'Pulau Merah',
+            category: 'Pantai',
+            location: 'Pesanggaran',
+            ticketPrice: 10000,
+          ),
+          onTap: () => tapped = true,
+        ),
+      ),
+    ));
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Pulau Merah'), findsOneWidget);
+    expect(find.text('Pantai • Pesanggaran'), findsOneWidget);
+    expect(find.text('Rp 10000'), findsOneWidget);
+
+    await tester.tap(find.byType(DestinationCard));
+    expect(tapped, isTrue);
+  });
+
+  testWidgets('ErrorView menampilkan pesan dan memanggil onRetry', (tester) async {
+    var retried = 0;
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: ErrorView(message: 'Gagal memuat', onRetry: () => retried++),
+      ),
+    ));
+
+    expect(find.text('Gagal memuat'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('retryButton')));
+    expect(retried, 1);
+  });
+
+  testWidgets('EmptyView dan LoadingView tampil', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: EmptyView())));
+    expect(find.text('Belum ada destinasi wisata'), findsOneWidget);
+
+    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: LoadingView())));
+    expect(find.byKey(const Key('loadingIndicator')), findsOneWidget);
   });
 }
