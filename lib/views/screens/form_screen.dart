@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/destination_model.dart';
-import '../../models/destination_options.dart';
+import '../../models/destination_option.dart';
 import '../../viewmodels/destination_viewmodel.dart';
 
 /// Form tambah (destination == null) dan ubah (destination terisi).

@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:katalog_wisata_banyuwangi/data/repositories/fake_destination_repository.dart';
 import 'package:katalog_wisata_banyuwangi/main.dart';
 import 'package:katalog_wisata_banyuwangi/views/widgets/destination_card.dart';
-import 'package:katalog_wisata_banyuwangi/views/widgets/state_views.dart';
+import 'package:katalog_wisata_banyuwangi/views/widgets/state_view.dart';
 
 import 'helpers/sample_data.dart';
 

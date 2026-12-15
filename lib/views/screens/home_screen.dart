@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../viewmodels/destination_viewmodel.dart';
 import '../widgets/destination_card.dart';
-import '../widgets/state_views.dart';
+import '../widgets/state_view.dart';
 import 'detail_screen.dart';
 import 'form_screen.dart';
 
