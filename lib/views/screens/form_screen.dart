@@ -5,7 +5,8 @@ import '../../models/destination_model.dart';
 import '../../models/destination_option.dart';
 import '../../viewmodels/destination_viewmodel.dart';
 
-/// Form tambah (destination == null) dan ubah (destination terisi).
+// Tampilan form tambah/ubah destinasi.
+// Form tambah (destination == null) dan ubah (destination terisi).
 class FormScreen extends StatefulWidget {
   const FormScreen({super.key, this.destination});
 

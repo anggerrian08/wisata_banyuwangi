@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../models/destination_model.dart';
 import 'category_icon.dart';
 
+/// Widget kartu destinasi (dipakai di HomeScreen dan DetailScreen).
+
 class DestinationCard extends StatelessWidget {
   const DestinationCard({super.key, required this.destination, required this.onTap});
 

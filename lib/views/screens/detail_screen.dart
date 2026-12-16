@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 import '../../viewmodels/destination_viewmodel.dart';
 import 'form_screen.dart';
 
+/// Tampilan detail destinasi.
+
 class DetailScreen extends StatelessWidget {
   const DetailScreen({super.key, required this.destinationId});
 

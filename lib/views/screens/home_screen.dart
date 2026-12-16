@@ -7,6 +7,8 @@ import '../widgets/state_view.dart';
 import 'detail_screen.dart';
 import 'form_screen.dart';
 
+/// Tampilan utama (daftar destinasi).
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+/// Tampilan status (loading, error, kosong).
+
 class LoadingView extends StatelessWidget {
   const LoadingView({super.key});
 

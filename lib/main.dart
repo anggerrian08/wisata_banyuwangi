@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 import 'data/repositories/sqflite_destination_repository.dart';
 import 'data/repositories/destination_repository.dart';
 import 'data/repositories/fake_destination_repository.dart';
-import 'data/repositories/sqflite_destination_repository.dart';
 import 'viewmodels/destination_viewmodel.dart';
 import 'views/screens/home_screen.dart';
 
