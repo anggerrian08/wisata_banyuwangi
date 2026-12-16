@@ -1,5 +1,5 @@
 import '../../models/destination_model.dart';
-import '../datasources/destination_data_source.dart';
+import '/data/destination_data_source.dart';
 import 'destination_repository.dart';
 
 /// Repository utama (penyimpanan lokal). Data source di-inject agar bisa diuji.
