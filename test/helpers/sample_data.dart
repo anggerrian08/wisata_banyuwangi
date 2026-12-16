@@ -1,4 +1,4 @@
-import 'package:wisata_banyuwangi/models/destination_model.dart';
+import 'package:katalog_wisata_banyuwangi/models/destination_model.dart';
 
 DestinationModel sampleDestination({
   int? id,

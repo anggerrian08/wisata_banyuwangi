@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wisata_banyuwangi/data/repositories/fake_destination_repository.dart';
-import 'package:wisata_banyuwangi/models/destination_model.dart';
-import 'package:wisata_banyuwangi/viewmodels/destination_viewmodel.dart';
+import 'package:katalog_wisata_banyuwangi/data/repositories/fake_destination_repository.dart';
+import 'package:katalog_wisata_banyuwangi/models/destination_model.dart';
+import 'package:katalog_wisata_banyuwangi/viewmodels/destination_viewmodel.dart';
 
 import '../helpers/sample_data.dart';
 
